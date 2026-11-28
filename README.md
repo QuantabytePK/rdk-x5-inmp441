@@ -1,5 +1,7 @@
 # INMP441 I2S microphone on the RDK X5
 
+![INMP441 microphone on the RDK X5, made by QuantaByte](docs/og.png)
+
 **Add a microphone to the D-Robotics RDK X5** with a cheap INMP441 I2S MEMS mic and six wires. This repository has the device tree overlay, the driver setup and the audio configuration that the RDK X5 does not ship (also searched as "RDK X5 microphone", "RDK X5 I2S mic", "INMP441 RDK X5").
 
 The RDK X5 has an I2S port on its 40-pin header, but no official way to use it for a microphone: the I2S controller is disabled, the sound driver is blacklisted, and a plain I2S mic has no codec driver. This sets all of that up.
@@ -59,6 +61,7 @@ RDK X5 (8 GB), RDK OS 3.5.0 (Ubuntu 22.04, kernel 6.1.83).
 ## Related
 
 - [rdk-x5-imx708](https://github.com/QuantabytePK/rdk-x5-imx708): Raspberry Pi Camera Module 3 on the RDK X5.
+- [rdk-x5-ds3231](https://github.com/QuantabytePK/rdk-x5-ds3231): the right time on the RDK X5 without internet.
 - [rdk-x5-wifi-watchdog](https://github.com/QuantabytePK/rdk-x5-wifi-watchdog): automatic recovery from RDK X5 Wi-Fi hangs.
 
 ## Author and contact
