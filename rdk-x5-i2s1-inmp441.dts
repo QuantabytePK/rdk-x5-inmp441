@@ -1,0 +1,55 @@
+/* INMP441 I2S MEMS microphone on I2S1 of the D-Robotics RDK X5.
+ * Copyright (C) 2026 QuantaByte Private Limited. GPL-2.0-only.
+ * https://github.com/QuantabytePK/rdk-x5-inmp441
+ *
+ * Wiring (40-pin header): SCK -> 12, WS -> 35, SD -> 38, VDD -> a 3.3 V pin (1 or 17),
+ * GND -> any ground (e.g. 20), L/R -> ground (left channel).
+ * The X5 drives both clocks. The kernel's VoiceHAT codec driver stands in for the
+ * microphone (it is a plain I2S source); that driver insists on a mode GPIO, so it is
+ * given pin 36, which must stay unconnected.
+ */
+/dts-v1/;
+/plugin/;
+
+/ {
+  fragment@0 {
+    target-path = "/";
+    __overlay__ {
+      inmp441: inmp441-mic {
+        compatible = "google,voicehat";
+        sdmode-gpios = <&ls_gpio0_porta 2 0>;   /* pin 36: unused, the driver only needs one to hold */
+        #sound-dai-cells = <0>;
+        status = "okay";
+      };
+    };
+  };
+  fragment@1 {
+    target-path = "/soc/dsp_apb/dw_i2s1@320c0000";
+    __overlay__ {
+      status = "okay";
+      dwc-master = <1>;
+    };
+  };
+  fragment@2 {
+    target-path = "/hobot_sound_machine";
+    __overlay__ {
+      status = "okay";
+      #address-cells = <1>;
+      #size-cells = <0>;
+      simple-audio-card,name = "inmp441";
+      simple-audio-card,dai-link@0 {
+        link-name = "dai-link0";
+        reg = <0>;
+        format = "i2s";
+        bitclock-master = <&mic_cpu>;
+        frame-master = <&mic_cpu>;
+        mic_cpu: cpu {
+          sound-dai = <&dw_i2s1 1>;
+        };
+        codec {
+          sound-dai = <&inmp441>;
+        };
+      };
+    };
+  };
+};

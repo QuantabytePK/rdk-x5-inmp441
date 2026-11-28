@@ -1,0 +1,8 @@
+.include /etc/pulse/default.pa
+
+# INMP441 on I2S1 (sound card "inmp441"). The card's playback side is unused and, while
+# PulseAudio holds it, recording fails, so the card profile is switched off and the
+# microphone is opened directly: 48 kHz, 32-bit, 2 channels (the mic sends on the left).
+set-card-profile alsa_card.platform-hobot_sound_machine off
+load-module module-alsa-source device=hw:CARD=inmp441,DEV=0 source_name=i2s_mic rate=48000 channels=2 format=s32le tsched=0
+set-default-source i2s_mic

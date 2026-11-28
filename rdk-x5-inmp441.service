@@ -1,0 +1,11 @@
+[Unit]
+Description=Load the I2S microphone codec driver (the vendor blacklists it for another HAT)
+Before=sound.target
+
+[Service]
+Type=oneshot
+ExecStart=/sbin/modprobe snd-soc-googlevoicehat-codec
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
